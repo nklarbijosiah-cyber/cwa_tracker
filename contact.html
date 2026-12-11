@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact – CWA Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/jpeg" href="KNUST-logo.jpg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a class="brand" href="index.html">CWA Tracker</a>
+      <button id="menuToggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="navLinks">☰ Menu</button>
+      <ul id="navLinks" class="nav-links">
+        <li><a href="index.html">Dashboard</a></li>
+        <li><a href="tips.html">Tips &amp; Guide</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html" aria-current="page">Contact</a></li>
+        <li><button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch dark or light mode">🌙 Dark</button></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header>
+    <div class="header-inner">
+      <img src="KNUST-logo.jpg" alt="KNUST logo" class="header-logo" id="headerLogo">
+      <div>
+        <p class="tagline">contact</p>
+        <h1>Contact &amp; Feedback</h1>
+        <p>Tell me what you think of CWA Tracker.</p>
+      </div>
+    </div>
+  </header>
+  <div class="stripe"></div>
+
+  <main>
+    <section class="panel contact-panel">
+      <h2>Send feedback</h2>
+      <p class="hint">Found a bug or have an idea to make the tracker better? Let me know below.</p>
+
+      <form id="contactForm" novalidate>
+        <div class="field">
+          <label for="cName">Your name</label>
+          <input id="cName" name="name" type="text" placeholder="e.g. Ama Mensah">
+          <p class="error" id="cNameError"></p>
+        </div>
+
+        <div class="field">
+          <label for="cEmail">Email</label>
+          <input id="cEmail" name="email" type="email" placeholder="e.g. ama@st.knust.edu.gh">
+          <p class="error" id="cEmailError"></p>
+        </div>
+
+        <div class="field">
+          <label for="cTopic">Topic</label>
+          <select id="cTopic" name="topic">
+            <option value="">Choose a topic</option>
+            <option>Report a bug</option>
+            <option>Suggest a feature</option>
+            <option>Question about CWA</option>
+            <option>Other</option>
+          </select>
+          <p class="error" id="cTopicError"></p>
+        </div>
+
+        <div class="field">
+          <label for="cMessage">Message</label>
+          <textarea id="cMessage" name="message" rows="5" placeholder="Write your message here (at least 10 characters)"></textarea>
+          <p class="error" id="cMessageError"></p>
+        </div>
+
+        <button type="submit">Send feedback</button>
+      </form>
+
+      <div id="thanks" class="result good" role="status"></div>
+      <p class="note">This form is for the project demo. Messages are saved in your browser only and are not emailed to anyone.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Built with HTML, CSS and JavaScript by nklarbijosiah-cyber. Data is saved only in your browser.</p>
+  </footer>
+
+  <script src="common.js"></script>
+  <script src="contact.js"></script>
+</body>
+</html>
