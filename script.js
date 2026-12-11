@@ -1,10 +1,10 @@
-// ===== CWA Tracker =====
-// CWA = sum(score x credits) / sum(credits), KNUST-style.
+// CWA Tracker
+// CWA = (score x credits) added up / total credits
 
 const STORAGE_KEY = "cwaTrackerData";
 let semesters = load();
 
-// ---------- Pure calculation helpers ----------
+// calculations
 function weightedAverage(courses) {
   let total = 0, credits = 0;
   for (const c of courses) {
@@ -41,17 +41,17 @@ function letterGrade(score) {
   return "F";
 }
 
-// Grade points on a 4.0 scale, matching the letter grades above
+// grade points for GPA (A=4, B=3, C=2, D=1, F=0)
 function gradePoint(score) {
   return { A: 4, B: 3, C: 2, D: 1, F: 0 }[letterGrade(score)];
 }
 
-// GPA = sum(grade points x credits) / sum(credits)
+// GPA works like CWA but uses grade points instead of scores
 function gpa(courses) {
   return weightedAverage(courses.map(c => ({ score: gradePoint(c.score), credits: c.credits })));
 }
 
-// Average score needed in future credits to reach target cumulative CWA
+// average score needed next semester to hit the target
 function requiredAverage(target, futureCredits) {
   const { points, credits } = totals(allCourses());
   return (target * (credits + futureCredits) - points) / futureCredits;
@@ -59,14 +59,14 @@ function requiredAverage(target, futureCredits) {
 
 const fmt = n => (n === null ? "--" : n.toFixed(2));
 
-// ---------- Storage ----------
+// saving to localStorage
 function load() {
   try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; }
   catch { return []; }
 }
 function save() { localStorage.setItem(STORAGE_KEY, JSON.stringify(semesters)); }
 
-// ---------- Rendering ----------
+// showing things on the page
 function render() {
   save();
   renderSummary();
@@ -114,9 +114,9 @@ function renderSemesters() {
             <button class="icon-btn" title="Delete semester" data-action="delSem" data-s="${i}">🗑</button>
           </div>
         </div>
-        ${sem.courses.length ? `<table>
+        ${sem.courses.length ? `<div class="table-wrap"><table>
           <thead><tr><th>Code</th><th>Course</th><th>Credits</th><th>Score</th><th>Grade</th><th>Points</th><th></th></tr></thead>
-          <tbody>${rows}</tbody></table>` : '<p class="hint">No courses yet.</p>'}
+          <tbody>${rows}</tbody></table></div>` : '<p class="hint">No courses yet.</p>'}
         <form class="course-form" data-s="${i}">
           <input name="name" type="text" placeholder="Course name" required>
           <input name="code" type="text" placeholder="Code">
@@ -128,34 +128,44 @@ function renderSemesters() {
   }).join("");
 }
 
-// ---------- Chart (plain canvas, no libraries) ----------
+// chart
 function drawChart() {
   const canvas = document.getElementById("chart");
   const ctx = canvas.getContext("2d");
-  const W = canvas.width, H = canvas.height, pad = 40;
+  // make the canvas match the screen width (so it is not blurry on phones)
+  const dpr = window.devicePixelRatio || 1;
+  const W = canvas.clientWidth || 800, H = W < 500 ? 260 : 320, pad = 40;
+  canvas.width = W * dpr; canvas.height = H * dpr; canvas.style.height = H + "px";
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.clearRect(0, 0, W, H);
   ctx.font = "13px Segoe UI, Arial";
+  const css = getComputedStyle(document.body);
+  const color = name => css.getPropertyValue(name).trim();
+  const C = { grid: color("--border"), muted: color("--muted"), text: color("--text"),
+              good: color("--good"), bar: color("--bar"), primary: color("--primary") };
 
   const data = semesters
     .map((s, i) => ({ name: s.name, sem: weightedAverage(s.courses), cum: weightedAverage(allCourses(i + 1)) }))
     .filter(d => d.sem !== null);
 
-  // Axes and grid (0 to 100)
-  ctx.strokeStyle = "#dde2ee"; ctx.fillStyle = "#5d6679";
+  // grid lines 0 to 100
+  ctx.strokeStyle = C.grid; ctx.fillStyle = C.muted;
   for (let v = 0; v <= 100; v += 20) {
     const y = H - pad - (v / 100) * (H - 2 * pad);
     ctx.beginPath(); ctx.moveTo(pad, y); ctx.lineTo(W - 10, y); ctx.stroke();
     ctx.fillText(v, 8, y + 4);
   }
-  // First-class line at 70
+  // dashed line at 70 for first class
   const y70 = H - pad - 0.7 * (H - 2 * pad);
-  ctx.strokeStyle = "#1e8e5a"; ctx.setLineDash([6, 4]);
+  ctx.strokeStyle = C.good; ctx.setLineDash([6, 4]);
   ctx.beginPath(); ctx.moveTo(pad, y70); ctx.lineTo(W - 10, y70); ctx.stroke();
-  ctx.setLineDash([]); ctx.fillStyle = "#1e8e5a"; ctx.fillText("First Class (70)", W - 120, y70 - 6);
+  ctx.setLineDash([]); ctx.fillStyle = C.good; ctx.fillText("First Class (70)", W - 120, y70 - 6);
 
   if (data.length === 0) {
-    ctx.fillStyle = "#5d6679";
-    ctx.fillText("Add courses to see your progress.", W / 2 - 100, H / 2);
+    ctx.fillStyle = C.muted;
+    ctx.textAlign = "center";
+    ctx.fillText("Add courses to see your progress.", W / 2, H / 2);
+    ctx.textAlign = "start";
     return;
   }
 
@@ -164,29 +174,30 @@ function drawChart() {
 
   data.forEach((d, i) => {
     const x = pad + i * slot + slot * 0.25;
-    ctx.fillStyle = "#9db1ec";
+    ctx.fillStyle = C.bar;
     ctx.fillRect(x, yOf(d.sem), slot * 0.5, H - pad - yOf(d.sem));
-    ctx.fillStyle = "#1d2433";
+    ctx.fillStyle = C.text;
     ctx.fillText(d.sem.toFixed(1), x + slot * 0.25 - 12, yOf(d.sem) - 5);
-    const label = d.name.length > 14 ? d.name.slice(0, 13) + "…" : d.name;
-    ctx.fillStyle = "#5d6679";
+    const maxChars = Math.max(3, Math.floor(slot / 8)); // fit label to the space available
+    const label = d.name.length > maxChars ? d.name.slice(0, maxChars - 1) + "…" : d.name;
+    ctx.fillStyle = C.muted;
     ctx.fillText(label, pad + i * slot + 4, H - pad + 18);
   });
 
-  // Cumulative line
-  ctx.strokeStyle = "#2952cc"; ctx.lineWidth = 3; ctx.beginPath();
+  // cumulative CWA line
+  ctx.strokeStyle = C.primary; ctx.lineWidth = 3; ctx.beginPath();
   data.forEach((d, i) => {
     const x = pad + i * slot + slot / 2, y = yOf(d.cum);
     i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
   });
   ctx.stroke(); ctx.lineWidth = 1;
-  ctx.fillStyle = "#2952cc";
+  ctx.fillStyle = C.primary;
   data.forEach((d, i) => {
     ctx.beginPath(); ctx.arc(pad + i * slot + slot / 2, yOf(d.cum), 5, 0, Math.PI * 2); ctx.fill();
   });
 }
 
-// ---------- Planner ----------
+// planner
 function runPlanner(e) {
   e.preventDefault();
   const target = parseFloat(document.getElementById("targetCwa").value);
@@ -209,7 +220,7 @@ function runPlanner(e) {
           (need > 85 ? " That is tough. Try spreading the goal over more semesters." : " Aim for that score or higher in every course.");
   } else {
     cls = "bad";
-    // How many credits at a steady 80 average would it take?
+    // how many credits would it take if you average 80
     const { points, credits } = totals(allCourses());
     const at80 = target < 80 ? Math.ceil((target * credits - points) / (80 - target)) : null;
     msg = `Reaching ${target} in the next ${future} credits would need ${need.toFixed(2)}, which is above 100. ` +
@@ -219,7 +230,23 @@ function runPlanner(e) {
   out.innerHTML = msg;
 }
 
-// ---------- Events ----------
+// dark mode
+const THEME_KEY = "cwaTrackerTheme";
+function applyTheme(theme) {
+  document.body.classList.toggle("dark", theme === "dark");
+  document.getElementById("themeToggle").textContent = theme === "dark" ? "☀️ Light" : "🌙 Dark";
+  drawChart(); // redraw chart with the new colours
+}
+const savedTheme = localStorage.getItem(THEME_KEY) ||
+  (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+applyTheme(savedTheme);
+document.getElementById("themeToggle").addEventListener("click", () => {
+  const next = document.body.classList.contains("dark") ? "light" : "dark";
+  localStorage.setItem(THEME_KEY, next);
+  applyTheme(next);
+});
+
+// buttons and forms
 document.getElementById("semesterForm").addEventListener("submit", e => {
   e.preventDefault();
   const input = document.getElementById("semesterName");
@@ -253,6 +280,10 @@ document.getElementById("semesters").addEventListener("click", e => {
 });
 
 document.getElementById("plannerForm").addEventListener("submit", runPlanner);
+
+// redraw chart if the screen size changes
+let resizeTimer;
+window.addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(drawChart, 150); });
 
 document.getElementById("exportBtn").addEventListener("click", () => {
   const blob = new Blob([JSON.stringify(semesters, null, 2)], { type: "application/json" });
