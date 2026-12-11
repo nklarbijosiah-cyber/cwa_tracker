@@ -22,7 +22,39 @@
   </header>
   <div class="stripe"></div>
 
-  <main>
+  <!-- sign in screen (shown when nobody is signed in) -->
+  <section id="loginView" class="login">
+    <div class="panel login-box">
+      <h2>Sign in to your dashboard</h2>
+      <p class="hint">Enter your name and email to keep your own results. Everything is saved on this device only.</p>
+      <form id="loginForm">
+        <label>Full name
+          <input id="loginName" type="text" placeholder="e.g. Ama Mensah" required>
+        </label>
+        <label>Email
+          <input id="loginEmail" type="email" placeholder="e.g. ama@st.knust.edu.gh" required>
+        </label>
+        <button type="submit">Sign in</button>
+      </form>
+      <div id="savedProfiles"></div>
+      <p class="note">Note: this is a simple sign-in that only works in this browser. There is no password, so don't use it on a shared computer.</p>
+    </div>
+  </section>
+
+  <main id="appView">
+    <!-- dashboard -->
+    <section class="panel dashboard">
+      <div class="dash-head">
+        <div>
+          <h2 id="greeting">Hi!</h2>
+          <p id="userEmail" class="hint"></p>
+        </div>
+        <button id="signOutBtn" class="secondary" type="button">Sign out</button>
+      </div>
+      <h3>Remarks on your CWA</h3>
+      <div id="remarks" class="remarks"></div>
+    </section>
+
     <!-- Summary cards -->
     <section class="summary">
       <div class="card"><span class="label">Cumulative CWA</span><span id="cumCwa" class="big">--</span></div>
@@ -62,6 +94,24 @@
         <button type="submit">Calculate</button>
       </form>
       <div id="plannerResult" class="result"></div>
+    </section>
+
+    <!-- Tips -->
+    <section class="panel">
+      <h2>Tips to raise your CWA</h2>
+      <h3>Your personal tips</h3>
+      <ul id="personalTips" class="tips"></ul>
+      <h3>General tips</h3>
+      <ul class="tips">
+        <li><b>Focus on high-credit courses.</b> A 3-credit course moves your CWA three times as much as a 1-credit course.</li>
+        <li><b>Don't lose easy marks.</b> Attend lectures, submit every assignment and take every quiz. Continuous assessment adds up.</li>
+        <li><b>Start revising early.</b> Short daily study sessions beat cramming the night before exams.</li>
+        <li><b>Use past questions.</b> Practise with past exam papers to learn the question style and timing.</li>
+        <li><b>Study with others.</b> Join or form a study group and explain topics to each other.</li>
+        <li><b>Ask for help early.</b> See your lecturer or TA during office hours as soon as a topic is unclear.</li>
+        <li><b>Set a target each semester.</b> Use the planner above to find the average you need, and track it here.</li>
+        <li><b>Look after yourself.</b> Good sleep, food and rest help you perform better in exams.</li>
+      </ul>
     </section>
 
     <!-- Grading key -->
