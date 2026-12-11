@@ -1,8 +1,13 @@
 // CWA Tracker
 // CWA = (score x credits) added up / total credits
 
-const STORAGE_KEY = "cwaTrackerData";
-let semesters = load();
+// each student gets their own saved data, using their email in the key
+const PROFILES_KEY = "cwaProfiles";
+const CURRENT_KEY = "cwaCurrentUser";
+let currentUser = localStorage.getItem(CURRENT_KEY); // the email of who is signed in
+let semesters = [];
+
+function dataKey() { return "cwaTrackerData:" + currentUser; }
 
 // calculations
 function weightedAverage(courses) {
@@ -61,16 +66,25 @@ const fmt = n => (n === null ? "--" : n.toFixed(2));
 
 // saving to localStorage
 function load() {
-  try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; }
+  try { return JSON.parse(localStorage.getItem(dataKey())) || []; }
   catch { return []; }
 }
-function save() { localStorage.setItem(STORAGE_KEY, JSON.stringify(semesters)); }
+function save() {
+  if (currentUser) localStorage.setItem(dataKey(), JSON.stringify(semesters));
+}
+
+function getProfiles() {
+  try { return JSON.parse(localStorage.getItem(PROFILES_KEY)) || {}; }
+  catch { return {}; }
+}
 
 // showing things on the page
 function render() {
   save();
   renderSummary();
   renderSemesters();
+  renderDashboard();
+  renderTips();
   drawChart();
 }
 
@@ -118,10 +132,14 @@ function renderSemesters() {
           <thead><tr><th>Code</th><th>Course</th><th>Credits</th><th>Score</th><th>Grade</th><th>Points</th><th></th></tr></thead>
           <tbody>${rows}</tbody></table></div>` : '<p class="hint">No courses yet.</p>'}
         <form class="course-form" data-s="${i}">
-          <input name="name" type="text" placeholder="Course name" required>
-          <input name="code" type="text" placeholder="Code">
-          <input name="credits" type="number" min="1" max="10" placeholder="Credits" required>
-          <input name="score" type="number" min="0" max="100" step="0.01" placeholder="Score (0-100)" required>
+          <label class="sr-only" for="cname-${i}">Course name</label>
+          <input id="cname-${i}" name="name" type="text" placeholder="Course name" required>
+          <label class="sr-only" for="ccode-${i}">Course code</label>
+          <input id="ccode-${i}" name="code" type="text" placeholder="Code">
+          <label class="sr-only" for="ccredits-${i}">Credit hours</label>
+          <input id="ccredits-${i}" name="credits" type="number" min="1" max="10" placeholder="Credits" required>
+          <label class="sr-only" for="cscore-${i}">Score out of 100</label>
+          <input id="cscore-${i}" name="score" type="number" min="0" max="100" step="0.01" placeholder="Score (0-100)" required>
           <button type="submit">Add</button>
         </form>
       </div>`;
@@ -197,6 +215,143 @@ function drawChart() {
   });
 }
 
+// dashboard and remarks
+function renderDashboard() {
+  const profile = getProfiles()[currentUser];
+  if (!profile) return;
+  const firstName = profile.name.split(" ")[0];
+  document.getElementById("greeting").textContent = `Hi, ${firstName} 👋`;
+  document.getElementById("userEmail").textContent = profile.email;
+  document.getElementById("remarks").innerHTML = getRemarks().map(r => `<p>${r}</p>`).join("");
+}
+
+// remarks change depending on the student's CWA
+function getRemarks() {
+  const courses = allCourses();
+  if (courses.length === 0) {
+    return ["Add your first semester and courses below, and your remarks will show up here."];
+  }
+  const cwa = weightedAverage(courses);
+  const remarks = [];
+
+  if (cwa >= 70) {
+    remarks.push(`<b>Excellent!</b> Your CWA of ${fmt(cwa)} is First Class. Keep up the consistency.`);
+  } else if (cwa >= 60) {
+    remarks.push(`<b>Very good.</b> Your CWA of ${fmt(cwa)} is Second Class Upper. You are ${(70 - cwa).toFixed(2)} marks from First Class.`);
+  } else if (cwa >= 50) {
+    remarks.push(`<b>Good, but you can do more.</b> Your CWA of ${fmt(cwa)} is Second Class Lower. Aim for 60 to move up to Second Upper.`);
+  } else if (cwa >= 40) {
+    remarks.push(`<b>You are passing, but it's time to push.</b> Your CWA of ${fmt(cwa)} is a Pass. Focus on your high-credit courses first.`);
+  } else {
+    remarks.push(`<b>Your CWA of ${fmt(cwa)} is below a pass.</b> Talk to your academic advisor soon and make a study plan for next semester.`);
+  }
+
+  // best and worst course
+  const sorted = [...courses].sort((a, b) => b.score - a.score);
+  const best = sorted[0], worst = sorted[sorted.length - 1];
+  if (courses.length > 1 && best.score !== worst.score) {
+    remarks.push(`Your best course is ${escapeHtml(best.name)} (${best.score}) and your weakest is ${escapeHtml(worst.name)} (${worst.score}).`);
+  }
+
+  // is the CWA going up or down?
+  const done = semesters.filter(s => s.courses.length);
+  if (done.length >= 2) {
+    const before = weightedAverage(done.slice(0, -1).flatMap(s => s.courses));
+    remarks.push(cwa >= before
+      ? `Your CWA went up from ${fmt(before)} to ${fmt(cwa)} after your last semester. 📈`
+      : `Your CWA went down from ${fmt(before)} to ${fmt(cwa)} after your last semester. Check the tips below. 📉`);
+  }
+
+  remarks.push("Use the planner to see the score you need next semester.");
+  return remarks;
+}
+
+// sign in and sign out
+function showView() {
+  document.body.classList.toggle("signed-in", !!currentUser);
+  document.body.classList.toggle("signed-out", !currentUser);
+  if (currentUser) {
+    semesters = load();
+    render();
+  } else {
+    renderSavedProfiles();
+  }
+}
+
+function renderSavedProfiles() {
+  const profiles = Object.values(getProfiles());
+  const box = document.getElementById("savedProfiles");
+  if (profiles.length === 0) { box.innerHTML = ""; return; }
+  box.innerHTML = '<p class="hint" style="margin-top:1rem">Or continue as:</p><div class="profile-list">' +
+    profiles.map(p => `<button type="button" class="secondary" data-email="${escapeHtml(p.email)}">${escapeHtml(p.name)}</button>`).join("") +
+    "</div>";
+}
+
+function signIn(name, email) {
+  email = email.trim().toLowerCase();
+  const profiles = getProfiles();
+  const isFirstEver = Object.keys(profiles).length === 0;
+  profiles[email] = { name: name.trim() || (profiles[email] && profiles[email].name) || email, email };
+  localStorage.setItem(PROFILES_KEY, JSON.stringify(profiles));
+
+  // move results saved before sign-in existed into the first profile
+  const oldData = localStorage.getItem("cwaTrackerData");
+  if (isFirstEver && oldData && !localStorage.getItem("cwaTrackerData:" + email)) {
+    localStorage.setItem("cwaTrackerData:" + email, oldData);
+    localStorage.removeItem("cwaTrackerData");
+  }
+
+  currentUser = email;
+  localStorage.setItem(CURRENT_KEY, email);
+  showView();
+}
+
+// personal tips based on your results
+function renderTips() {
+  const list = document.getElementById("personalTips");
+  const courses = allCourses();
+  const tips = [];
+
+  if (courses.length === 0) {
+    list.innerHTML = "<li>Add your courses and results to get tips based on your own scores.</li>";
+    return;
+  }
+
+  const { credits } = totals(courses);
+  const cwa = weightedAverage(courses);
+
+  // how far to the next class
+  const nextMark = [40, 50, 60, 70].find(m => cwa < m);
+  if (nextMark) {
+    tips.push(`You are ${(nextMark - cwa).toFixed(2)} marks away from ${classify(nextMark)} (${nextMark}). Use the planner to see what you need next semester.`);
+  } else {
+    tips.push(`You are in First Class territory. Keep scoring 70 or more to stay there.`);
+  }
+
+  // the 2 courses that hurt the CWA the most (low score + many credits)
+  const weak = [...courses].filter(c => c.score < 60)
+    .sort((a, b) => (100 - b.score) * b.credits - (100 - a.score) * a.credits).slice(0, 2);
+  weak.forEach(c => {
+    tips.push(`${escapeHtml(c.name)} (${c.score}, ${c.credits} credits) pulled your CWA down. Give similar courses extra study time next semester.`);
+  });
+
+  // what +10 marks in a 3 credit course does
+  const gain = (10 * 3) / (credits + 3);
+  tips.push(`Every extra 10 marks you score in a 3-credit course next semester adds about ${gain.toFixed(2)} to your cumulative CWA.`);
+
+  // compare the last 2 semesters
+  const done = semesters.filter(s => s.courses.length);
+  if (done.length >= 2) {
+    const last = weightedAverage(done[done.length - 1].courses);
+    const prev = weightedAverage(done[done.length - 2].courses);
+    tips.push(last >= prev
+      ? `Your latest semester (${last.toFixed(2)}) was better than the one before (${prev.toFixed(2)}). Keep doing what worked.`
+      : `Your latest semester (${last.toFixed(2)}) dropped from ${prev.toFixed(2)}. Think about what changed and adjust your study plan.`);
+  }
+
+  list.innerHTML = tips.map(t => `<li>${t}</li>`).join("");
+}
+
 // planner
 function runPlanner(e) {
   e.preventDefault();
@@ -230,21 +385,8 @@ function runPlanner(e) {
   out.innerHTML = msg;
 }
 
-// dark mode
-const THEME_KEY = "cwaTrackerTheme";
-function applyTheme(theme) {
-  document.body.classList.toggle("dark", theme === "dark");
-  document.getElementById("themeToggle").textContent = theme === "dark" ? "☀️ Light" : "🌙 Dark";
-  drawChart(); // redraw chart with the new colours
-}
-const savedTheme = localStorage.getItem(THEME_KEY) ||
-  (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-applyTheme(savedTheme);
-document.getElementById("themeToggle").addEventListener("click", () => {
-  const next = document.body.classList.contains("dark") ? "light" : "dark";
-  localStorage.setItem(THEME_KEY, next);
-  applyTheme(next);
-});
+// redraw the chart when dark mode is switched (the theme code is in common.js)
+document.addEventListener("themechange", drawChart);
 
 // buttons and forms
 document.getElementById("semesterForm").addEventListener("submit", e => {
@@ -310,4 +452,22 @@ document.getElementById("clearBtn").addEventListener("click", () => {
   if (confirm("Delete all semesters and courses?")) { semesters = []; render(); }
 });
 
-render();
+document.getElementById("loginForm").addEventListener("submit", e => {
+  e.preventDefault();
+  signIn(document.getElementById("loginName").value, document.getElementById("loginEmail").value);
+  e.target.reset();
+});
+
+document.getElementById("savedProfiles").addEventListener("click", e => {
+  const btn = e.target.closest("button[data-email]");
+  if (btn) signIn("", btn.dataset.email);
+});
+
+document.getElementById("signOutBtn").addEventListener("click", () => {
+  currentUser = null;
+  localStorage.removeItem(CURRENT_KEY);
+  semesters = [];
+  showView();
+});
+
+showView();
