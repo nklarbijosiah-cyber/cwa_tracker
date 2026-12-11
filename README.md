@@ -6,9 +6,11 @@ A website that helps university students track their Cumulative Weighted Average
 
 ## Pages
 - **Dashboard** (`index.html`): sign in, see your CWA and GPA, add semesters and courses, the progress chart, the planner and your personal tips.
-- **Tips & Guide** (`tips.html`): study tips, how CWA and GPA are calculated, and about this site.
+- **Tips & Guide** (`tips.html`): study tips, and how CWA and GPA are calculated.
+- **About** (`about.html`): what the site does, why I built it, and how your data is kept.
+- **Contact** (`contact.html`): a feedback form with validation.
 
-Both pages share the same navigation bar, stylesheet (`style.css`) and dark mode setting.
+All pages share the same navigation bar, stylesheet (`style.css`) and dark mode setting.
 
 ## Features
 - **Student sign-in and dashboard:** sign in with your name and email to get a personal dashboard with a greeting, your results and remarks on your CWA. Each student's results are kept separately. (This sign-in is stored in your browser only. It has no password and is not secure login.)
@@ -19,6 +21,7 @@ Both pages share the same navigation bar, stylesheet (`style.css`) and dark mode
 - **Progress chart:** bars show each semester's CWA and a line shows the cumulative CWA, drawn on a canvas.
 - **Upgrade planner:** enter a target CWA and your next credit load to see the average score you need.
 - **Tips to raise your CWA:** personal tips based on your own results, plus general study tips.
+- **Feedback form:** checks your name, email, topic and message before sending, and shows clear error messages.
 - **Dark mode:** switch between light and dark themes. Your choice is remembered.
 - **Works on phones:** the layout adapts to small screens with large, easy-to-tap buttons, and the navigation bar turns into a Menu button.
 - **Saves your data:** everything is stored in your browser with localStorage. You can export it to a file and import it again.
@@ -51,10 +54,13 @@ GPA = (sum of grade points × credit hours) ÷ (total credit hours)
 |------|--------------|
 | `index.html` | Dashboard page |
 | `tips.html` | Tips & Guide page |
-| `style.css` | The one stylesheet for both pages: layout (Flexbox and Grid), dark mode and phone layout |
-| `common.js` | Code for both pages: dark mode, phone menu and hiding the logo if it's missing |
+| `about.html` | About page |
+| `contact.html` | Contact and feedback page |
+| `style.css` | The one stylesheet for every page: layout (Flexbox and Grid), dark mode and phone layout |
+| `common.js` | Code for every page: dark mode, phone menu and hiding the logo if it's missing |
+| `contact.js` | Contact page: form validation and thank-you message |
 | `script.js` | Dashboard code: sign-in, calculations, saving, chart, planner, remarks and tips |
-| `knust-logo.png` | KNUST logo shown faintly behind the title (uploaded separately) |
+| `KNUST-logo.jpg` | KNUST logo used as the header watermark and browser tab icon |
 
 ## Author
 Built by [nklarbijosiah-cyber](https://github.com/nklarbijosiah-cyber) as a web development project.
