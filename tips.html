@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tips &amp; Guide – CWA Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a class="brand" href="index.html">CWA Tracker</a>
+      <button id="menuToggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="navLinks">☰ Menu</button>
+      <ul id="navLinks" class="nav-links">
+        <li><a href="index.html">Dashboard</a></li>
+        <li><a href="tips.html" aria-current="page">Tips &amp; Guide</a></li>
+        <li><button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch dark or light mode">🌙 Dark</button></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header>
+    <div class="header-inner">
+      <img src="knust-logo.png" alt="KNUST logo" class="header-logo" id="headerLogo">
+      <div>
+        <p class="tagline">tips &amp; guide</p>
+        <h1>Raise Your CWA</h1>
+        <p>Study tips that work, and how your CWA and GPA are worked out.</p>
+      </div>
+    </div>
+  </header>
+  <div class="stripe"></div>
+
+  <main>
+    <section class="panel">
+      <h2>Study tips</h2>
+      <ul class="tips">
+        <li><b>Focus on high-credit courses.</b> A 3-credit course moves your CWA three times as much as a 1-credit course.</li>
+        <li><b>Don't lose easy marks.</b> Attend lectures, submit every assignment and take every quiz. Continuous assessment adds up.</li>
+        <li><b>Start revising early.</b> Short daily study sessions beat cramming the night before exams.</li>
+        <li><b>Use past questions.</b> Practise with past exam papers to learn the question style and timing.</li>
+        <li><b>Study with others.</b> Join or form a study group and explain topics to each other.</li>
+        <li><b>Ask for help early.</b> See your lecturer or TA during office hours as soon as a topic is unclear.</li>
+        <li><b>Set a target each semester.</b> Use the planner on the dashboard to find the average you need, and track it here.</li>
+        <li><b>Look after yourself.</b> Good sleep, food and rest help you perform better in exams.</li>
+      </ul>
+    </section>
+
+    <section class="panel">
+      <h2>How CWA is calculated</h2>
+      <p>CWA = (sum of score × credit hours) ÷ (total credit hours)</p>
+      <table class="key">
+        <thead><tr><th>CWA</th><th>Class</th></tr></thead>
+        <tbody>
+          <tr><td>70 and above</td><td>First Class</td></tr>
+          <tr><td>60 – 69.99</td><td>Second Class Upper</td></tr>
+          <tr><td>50 – 59.99</td><td>Second Class Lower</td></tr>
+          <tr><td>40 – 49.99</td><td>Pass</td></tr>
+          <tr><td>Below 40</td><td>Fail</td></tr>
+        </tbody>
+      </table>
+      <h3>GPA on a 4.0 scale</h3>
+      <p>GPA = (sum of grade points × credit hours) ÷ (total credit hours)</p>
+      <table class="key">
+        <thead><tr><th>Score</th><th>Grade</th><th>Grade points</th></tr></thead>
+        <tbody>
+          <tr><td>70 – 100</td><td>A</td><td>4.0</td></tr>
+          <tr><td>60 – 69.99</td><td>B</td><td>3.0</td></tr>
+          <tr><td>50 – 59.99</td><td>C</td><td>2.0</td></tr>
+          <tr><td>40 – 49.99</td><td>D</td><td>1.0</td></tr>
+          <tr><td>Below 40</td><td>F</td><td>0.0</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="panel">
+      <h2>About this site</h2>
+      <p>CWA Tracker helps university students record their results, see their CWA and GPA, and plan what they need to score to reach their target class.</p>
+      <p>Your results are saved in your own browser with localStorage. Nothing is sent to a server.</p>
+      <p><a class="btn-link" href="index.html">Go to your dashboard →</a></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Built with HTML, CSS and JavaScript by nklarbijosiah-cyber. Data is saved only in your browser.</p>
+  </footer>
+
+  <script src="common.js"></script>
+</body>
+</html>
