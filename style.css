@@ -1,47 +1,50 @@
 /* CWA Tracker styles */
 
-/* colours (purple, pink and orange like social media apps) */
+/* colours (KNUST colours: red, gold, green and black) */
 :root {
-  --bg: #fafafa;
+  --bg: #f7f6f0;
   --card: #ffffff;
-  --text: #1c1c1e;
-  --muted: #6e6e73;
-  --primary: #c13584;
-  --primary-dark: #a02a6d;
-  --orange: #f77737;
-  --purple: #833ab4;
-  --gradient: linear-gradient(45deg, #833ab4, #c13584 45%, #e1306c 65%, #fcaf45);
-  --danger: #e0245e;
-  --border: #e4e4e8;
-  --good: #1aa260;
-  --warn: #f77737;
-  --soft: #f3eef7;
-  --soft-hover: #e9dff2;
-  --result-bg: #f8f3fa;
+  --text: #1a1a1a;
+  --muted: #5f6359;
+  --primary: #1b7a3d;
+  --primary-dark: #145c2e;
+  --gold: #f2b705;
+  --red: #c8102e;
+  --black: #1a1a1a;
+  --gradient: linear-gradient(135deg, #0f4d26, #1b7a3d);
+  --danger: #c8102e;
+  --border: #e3e1d6;
+  --good: #1b7a3d;
+  --warn: #d48a00;
+  --soft: #eef3ea;
+  --soft-hover: #dde9d6;
+  --result-bg: #f3f6ef;
   --input-bg: #ffffff;
-  --bar: #fcaf45;
-  --shadow: rgba(131, 58, 180, .10);
+  --bar: #f2b705;
+  --shadow: rgba(20, 60, 30, .10);
 }
 
 /* dark mode */
 body.dark {
-  --bg: #0f0f12;
-  --card: #1b1b20;
-  --text: #f2f2f5;
-  --muted: #a1a1aa;
-  --primary: #e1559c;
-  --primary-dark: #c13584;
-  --orange: #ff9a5a;
-  --purple: #a66ad6;
-  --danger: #ff5c8a;
-  --border: #2e2e36;
-  --good: #3ccf8e;
-  --warn: #ff9a5a;
-  --soft: #26232d;
-  --soft-hover: #332f3c;
-  --result-bg: #221f28;
-  --input-bg: #141418;
-  --bar: #f0a14a;
+  --bg: #0e110e;
+  --card: #181d18;
+  --text: #f0f2ec;
+  --muted: #a3a99d;
+  --primary: #3cb767;
+  --primary-dark: #2c9452;
+  --gold: #f5c534;
+  --red: #ff4d5e;
+  --black: #000000;
+  --gradient: linear-gradient(135deg, #0a2e17, #145c2e);
+  --danger: #ff4d5e;
+  --border: #2c332b;
+  --good: #3cb767;
+  --warn: #f0a93b;
+  --soft: #222a22;
+  --soft-hover: #2e382d;
+  --result-bg: #1d241d;
+  --input-bg: #121612;
+  --bar: #d9a520;
   --shadow: rgba(0, 0, 0, .45);
 }
 
@@ -60,9 +63,66 @@ h1, h2, h3, .big {
   font-family: "Bricolage Grotesque", "Nunito", sans-serif;
 }
 
+/* navigation bar (same on every page) */
+.navbar {
+  background: #0b2e17;
+  color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.nav-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: .6rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.brand {
+  color: var(--gold);
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 800;
+  font-size: 1.2rem;
+  text-decoration: none;
+}
+.nav-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+}
+.nav-links a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  padding: .45rem .8rem;
+  border-radius: 999px;
+}
+.nav-links a:hover { background: rgba(255, 255, 255, .12); }
+.nav-links a[aria-current="page"] { background: var(--gold); color: #1a1a1a; }
+.menu-toggle { display: none; background: transparent; border: 2px solid #fff; }
+
+/* hides a label on screen but screen readers still read it */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+a { color: var(--primary); }
+
 /* header */
 header {
   background: var(--gradient);
+  position: relative;
+  overflow: hidden;
   color: #fff;
   padding: 2.2rem 1rem 2rem;
 }
@@ -78,8 +138,8 @@ header h1 { margin: 0 0 .3rem; font-size: 2.6rem; font-weight: 800; letter-spaci
 header p { margin: 0; max-width: 520px; opacity: .92; }
 .tagline {
   display: inline-block;
-  background: rgba(255, 255, 255, .22);
-  color: #fff;
+  background: var(--gold);
+  color: #1a1a1a;
   font-weight: 700;
   font-size: .75rem;
   text-transform: uppercase;
@@ -90,17 +150,34 @@ header p { margin: 0; max-width: 520px; opacity: .92; }
 }
 .theme-toggle {
   background: transparent;
-  border: 2px solid #fff;
+  border: 2px solid rgba(255, 255, 255, .6);
   color: #fff;
   border-radius: 999px;
   white-space: nowrap;
 }
 .theme-toggle:hover { background: rgba(255, 255, 255, .15); }
 
-/* thin gradient line under the header */
+/* faint KNUST logo behind the title (knust-logo.png in the same folder).
+   common.js hides it if the picture is missing */
+.header-inner { position: relative; }
+.header-logo {
+  position: absolute;
+  left: -20px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 170px;
+  height: 170px;
+  object-fit: contain;
+  opacity: .18;
+  pointer-events: none;
+}
+.header-inner > div { position: relative; } /* keeps the text above the logo */
+
+/* red, gold, green and black stripe under the header */
 .stripe {
-  height: 4px;
-  background: linear-gradient(90deg, #fcaf45, #e1306c, #833ab4);
+  height: 8px;
+  background: linear-gradient(90deg,
+    var(--red) 0 25%, var(--gold) 25% 50%, var(--primary) 50% 75%, var(--black) 75% 100%);
 }
 
 main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem; }
@@ -115,15 +192,15 @@ main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem; }
 .card {
   background: var(--card);
   border: 1px solid var(--border);
-  border-top: 4px solid var(--orange);
+  border-top: 4px solid var(--gold);
   border-radius: 14px;
   padding: .9rem 1rem;
   display: flex;
   flex-direction: column;
 }
-.card:first-child { border-top-color: var(--purple); }
-.card:nth-child(2) { border-top-color: var(--primary); }
-.card:nth-child(3) { border-top-color: #e1306c; }
+.card:first-child { border-top-color: var(--primary); }
+.card:nth-child(2) { border-top-color: var(--gold); }
+.card:nth-child(3) { border-top-color: var(--red); }
 .label { color: var(--muted); font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; }
 .big { font-size: 2.1rem; font-weight: 800; }
 .small-text { font-size: 1.1rem; padding-top: .6rem; }
@@ -188,7 +265,7 @@ button:hover { filter: brightness(1.08); }
 }
 .semester-head { display: flex; justify-content: space-between; align-items: center; gap: .5rem; flex-wrap: wrap; }
 .semester-head h3 { margin: 0; color: var(--primary); }
-.badge { background: var(--soft); color: var(--purple); padding: .2rem .7rem; font-weight: 700; font-size: .85rem; border-radius: 999px; }
+.badge { background: var(--soft); color: var(--primary); padding: .2rem .7rem; font-weight: 700; font-size: .85rem; border-radius: 999px; }
 
 /* tables */
 table { width: 100%; border-collapse: collapse; margin: .7rem 0; }
@@ -210,13 +287,42 @@ canvas { width: 100%; height: auto; }
 
 .key { max-width: 420px; }
 
+/* sign in screen */
+.login { max-width: 460px; margin: 2rem auto; padding: 0 1rem; }
+.login-box form { display: flex; flex-direction: column; gap: .8rem; margin-top: 1rem; }
+.note { font-size: .8rem; color: var(--muted); margin-bottom: 0; }
+.profile-list { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .5rem; }
+body.signed-out #appView { display: none; }
+body.signed-in #loginView { display: none; }
+
+/* dashboard */
+.dash-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.dash-head h2 { margin: 0; font-size: 1.7rem; }
+.dash-head .hint { margin: .2rem 0 0; }
+.remarks { padding: 1rem; border-radius: 12px; background: var(--result-bg); border-left: 5px solid var(--primary); }
+.remarks p { margin: 0 0 .5rem; }
+.remarks p:last-child { margin-bottom: 0; }
+
+/* tips section */
+.panel h3 { font-size: 1.1rem; margin: 1rem 0 .4rem; }
+.tips { padding-left: 1.2rem; margin: 0; }
+.tips li { margin-bottom: .5rem; }
+#personalTips { padding-left: 0; }
+#personalTips li { list-style: none; background: var(--result-bg); border-left: 4px solid var(--primary); border-radius: 10px; padding: .5rem .7rem; }
+
 footer { text-align: center; color: var(--muted); padding: 1.5rem; font-size: .85rem; border-top: 1px solid var(--border); }
 
 /* phones */
 @media (max-width: 600px) {
+  .menu-toggle { display: block; min-height: 40px; }
+  .nav-inner { flex-wrap: wrap; }
+  .nav-links { display: none; width: 100%; flex-direction: column; align-items: stretch; padding-bottom: .5rem; }
+  .nav-links.open { display: flex; }
+  .nav-links a, .nav-links .theme-toggle { display: block; width: 100%; text-align: left; border-radius: 8px; }
+  .header-logo { width: 120px; height: 120px; left: auto; right: -10px; }
+
   header { padding: 1.5rem 1rem; }
-  .header-inner { flex-direction: column-reverse; }
-  .theme-toggle { align-self: flex-end; padding: .4rem .8rem; }
+  
   header h1 { font-size: 2rem; }
   main { padding: 1rem .75rem; }
 
