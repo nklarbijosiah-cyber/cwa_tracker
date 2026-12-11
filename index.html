@@ -4,13 +4,23 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CWA Tracker – Track and Upgrade Your CWA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header>
-    <h1>CWA Tracker</h1>
-    <p>Record your courses, see your Cumulative Weighted Average, and plan how to raise it.</p>
+    <div class="header-inner">
+      <div>
+        <p class="tagline">for uni students</p>
+        <h1>CWA Tracker</h1>
+        <p>Record your courses, see your Cumulative Weighted Average, and plan how to raise it.</p>
+      </div>
+      <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch dark or light mode">🌙 Dark</button>
+    </div>
   </header>
+  <div class="stripe"></div>
 
   <main>
     <!-- Summary cards -->
