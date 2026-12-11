@@ -157,21 +157,23 @@ header p { margin: 0; max-width: 520px; opacity: .92; }
 }
 .theme-toggle:hover { background: rgba(255, 255, 255, .15); }
 
-/* faint KNUST logo behind the title (knust-logo.png in the same folder).
+/* KNUST logo as a big watermark behind the "CWA Tracker" title (KNUST-logo.jpg in the repo).
+   mix-blend-mode: multiply hides the white background of the jpg, so only the logo shows.
    common.js hides it if the picture is missing */
 .header-inner { position: relative; }
 .header-logo {
   position: absolute;
-  left: -20px;
+  left: -30px;
   top: 50%;
   transform: translateY(-50%);
-  width: 170px;
-  height: 170px;
+  width: 280px;
+  height: 280px;
   object-fit: contain;
-  opacity: .18;
+  opacity: .3;
+  mix-blend-mode: multiply;
   pointer-events: none;
 }
-.header-inner > div { position: relative; } /* keeps the text above the logo */
+.header-inner > div { position: relative; } /* keeps the text above the watermark */
 
 /* red, gold, green and black stripe under the header */
 .stripe {
@@ -319,7 +321,7 @@ footer { text-align: center; color: var(--muted); padding: 1.5rem; font-size: .8
   .nav-links { display: none; width: 100%; flex-direction: column; align-items: stretch; padding-bottom: .5rem; }
   .nav-links.open { display: flex; }
   .nav-links a, .nav-links .theme-toggle { display: block; width: 100%; text-align: left; border-radius: 8px; }
-  .header-logo { width: 120px; height: 120px; left: auto; right: -10px; }
+  .header-logo { width: 190px; height: 190px; left: -20px; }
 
   header { padding: 1.5rem 1rem; }
   
