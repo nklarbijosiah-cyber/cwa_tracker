@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About – CWA Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/jpeg" href="KNUST-logo.jpg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a class="brand" href="index.html">CWA Tracker</a>
+      <button id="menuToggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="navLinks">☰ Menu</button>
+      <ul id="navLinks" class="nav-links">
+        <li><a href="index.html">Dashboard</a></li>
+        <li><a href="tips.html">Tips &amp; Guide</a></li>
+        <li><a href="about.html" aria-current="page">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch dark or light mode">🌙 Dark</button></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header>
+    <div class="header-inner">
+      <img src="KNUST-logo.jpg" alt="KNUST logo" class="header-logo" id="headerLogo">
+      <div>
+        <p class="tagline">about</p>
+        <h1>About CWA Tracker</h1>
+        <p>What this site does, why I built it and how your data is kept.</p>
+      </div>
+    </div>
+  </header>
+  <div class="stripe"></div>
+
+  <main>
+    <section class="panel">
+      <h2>What is CWA Tracker?</h2>
+      <p>CWA Tracker is a website that helps university students keep track of their Cumulative Weighted Average (CWA) and GPA. You add your courses and scores each semester, and it shows your results, your class, a progress chart and what you need to score to reach your target.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Why I built it</h2>
+      <p>At KNUST your class of degree depends on your CWA, but it's hard to see how each course affects it. I wanted one place where a student can enter their results, see where they stand and plan how to improve.</p>
+      <p>This site is my capstone project for web development. It is built with HTML, CSS and JavaScript only.</p>
+    </section>
+
+    <section class="panel">
+      <h2>What you can do</h2>
+      <div class="feature-grid">
+        <article class="feature">
+          <h3>📊 Track your CWA</h3>
+          <p>Add semesters and courses, and see your semester and cumulative CWA straight away.</p>
+        </article>
+        <article class="feature">
+          <h3>🎓 See your GPA</h3>
+          <p>Your GPA on a 4.0 scale is worked out from the same results.</p>
+        </article>
+        <article class="feature">
+          <h3>🎯 Plan ahead</h3>
+          <p>The planner tells you the average score you need to reach your target CWA.</p>
+        </article>
+        <article class="feature">
+          <h3>💡 Get tips</h3>
+          <p>Remarks and tips change based on your own results.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Your data and sign-in</h2>
+      <p>When you sign in with your name and email, your results are saved in your own browser using localStorage. Nothing is sent to a server, and each student on the same device gets their own results.</p>
+      <p>There is no password, so this is not secure login. Don't use it on a shared computer, and use <b>Export data</b> on the dashboard to keep a backup.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Built with</h2>
+      <ul class="tips">
+        <li><b>HTML</b> for the pages</li>
+        <li><b>CSS</b> with Flexbox, Grid and a phone layout</li>
+        <li><b>JavaScript</b> for the calculations, chart, sign-in, dark mode and forms</li>
+        <li><b>GitHub Pages</b> to put the site online</li>
+      </ul>
+      <p>Built by <a href="https://github.com/nklarbijosiah-cyber">nklarbijosiah-cyber</a>.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Built with HTML, CSS and JavaScript by nklarbijosiah-cyber. Data is saved only in your browser.</p>
+  </footer>
+
+  <script src="common.js"></script>
+</body>
+</html>
