@@ -305,6 +305,30 @@ body.signed-in #loginView { display: none; }
 .remarks p { margin: 0 0 .5rem; }
 .remarks p:last-child { margin-bottom: 0; }
 
+/* about page cards */
+.feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+.feature { background: var(--soft); border-radius: 14px; padding: 1rem; }
+.feature h3 { margin: 0 0 .4rem; font-size: 1.05rem; }
+.feature p { margin: 0; }
+
+/* contact form */
+.contact-panel { max-width: 640px; margin-left: auto; margin-right: auto; }
+.field { display: flex; flex-direction: column; gap: .3rem; margin-bottom: .9rem; }
+.field label { font-weight: 700; }
+select, textarea {
+  padding: .55rem .7rem;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 1rem;
+  background: var(--input-bg);
+  color: var(--text);
+}
+textarea { resize: vertical; }
+select:focus, textarea:focus { outline: none; border-color: var(--primary); }
+.invalid { border-color: var(--danger) !important; }
+.error { color: var(--danger); font-size: .85rem; margin: 0; min-height: 1em; }
+
 /* tips section */
 .panel h3 { font-size: 1.1rem; margin: 1rem 0 .4rem; }
 .tips { padding-left: 1.2rem; margin: 0; }
@@ -314,13 +338,17 @@ body.signed-in #loginView { display: none; }
 
 footer { text-align: center; color: var(--muted); padding: 1.5rem; font-size: .85rem; border-top: 1px solid var(--border); }
 
-/* phones */
-@media (max-width: 600px) {
+/* nav turns into a Menu button on small screens */
+@media (max-width: 760px) {
   .menu-toggle { display: block; min-height: 40px; }
   .nav-inner { flex-wrap: wrap; }
   .nav-links { display: none; width: 100%; flex-direction: column; align-items: stretch; padding-bottom: .5rem; }
   .nav-links.open { display: flex; }
   .nav-links a, .nav-links .theme-toggle { display: block; width: 100%; text-align: left; border-radius: 8px; }
+}
+
+/* phones */
+@media (max-width: 600px) {
   .header-logo { width: 190px; height: 190px; left: -20px; }
 
   header { padding: 1.5rem 1rem; }
@@ -345,6 +373,6 @@ footer { text-align: center; color: var(--muted); padding: 1.5rem; font-size: .8
 
   /* bigger buttons for fingers, 16px inputs so the phone doesn't zoom */
   button, .file-btn { min-height: 44px; }
-  input { font-size: 16px; min-height: 44px; }
+  input, select, textarea { font-size: 16px; min-height: 44px; }
   .icon-btn { min-height: 36px; }
 }
