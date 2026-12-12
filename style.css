@@ -22,6 +22,12 @@
   --input-bg: #ffffff;
   --bar: #f2b705;
   --shadow: rgba(20, 60, 30, .10);
+  /* one colour per degree class */
+  --class-first: #1b7a3d;
+  --class-upper: #4f7f14;
+  --class-lower: #946b00;
+  --class-pass: #c25400;
+  --class-fail: #c8102e;
 }
 
 /* dark mode */
@@ -46,6 +52,11 @@ body.dark {
   --input-bg: #121612;
   --bar: #d9a520;
   --shadow: rgba(0, 0, 0, .45);
+  --class-first: #3cb767;
+  --class-upper: #a3d65c;
+  --class-lower: #f5c534;
+  --class-pass: #ff9a4d;
+  --class-fail: #ff4d5e;
 }
 
 * { box-sizing: border-box; }
@@ -304,6 +315,16 @@ body.signed-in #loginView { display: none; }
 .remarks { padding: 1rem; border-radius: 12px; background: var(--result-bg); border-left: 5px solid var(--primary); }
 .remarks p { margin: 0 0 .5rem; }
 .remarks p:last-child { margin-bottom: 0; }
+
+/* class colours: JS puts data-class="first" (or upper, lower, pass, fail) on the element */
+[data-class="first"] { --class-colour: var(--class-first); }
+[data-class="upper"] { --class-colour: var(--class-upper); }
+[data-class="lower"] { --class-colour: var(--class-lower); }
+[data-class="pass"] { --class-colour: var(--class-pass); }
+[data-class="fail"] { --class-colour: var(--class-fail); }
+#cumClass[data-class] { color: var(--class-colour, inherit); }
+.remarks[data-class] { border-left-color: var(--class-colour, var(--primary)); }
+.remarks .class-name { color: var(--class-colour, inherit); font-weight: 800; }
 
 /* about page cards */
 .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
