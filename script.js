@@ -38,6 +38,16 @@ function classify(cwa) {
   return "Fail";
 }
 
+// short name for each class, used to pick its colour in style.css
+function classKey(cwa) {
+  if (cwa === null) return "";
+  if (cwa >= 70) return "first";
+  if (cwa >= 60) return "upper";
+  if (cwa >= 50) return "lower";
+  if (cwa >= 40) return "pass";
+  return "fail";
+}
+
 function letterGrade(score) {
   if (score >= 70) return "A";
   if (score >= 60) return "B";
@@ -92,7 +102,9 @@ function renderSummary() {
   const cum = weightedAverage(allCourses());
   document.getElementById("cumCwa").textContent = fmt(cum);
   document.getElementById("cumGpa").textContent = fmt(gpa(allCourses()));
-  document.getElementById("cumClass").textContent = classify(cum);
+  const classBox = document.getElementById("cumClass");
+  classBox.textContent = classify(cum);
+  classBox.dataset.class = classKey(cum); // gives the class its own colour
   document.getElementById("cumCredits").textContent = totals(allCourses()).credits;
   document.getElementById("semCount").textContent = semesters.length;
 }
@@ -222,7 +234,9 @@ function renderDashboard() {
   const firstName = profile.name.split(" ")[0];
   document.getElementById("greeting").textContent = `Hi, ${firstName} 👋`;
   document.getElementById("userEmail").textContent = profile.email;
-  document.getElementById("remarks").innerHTML = getRemarks().map(r => `<p>${r}</p>`).join("");
+  const remarksBox = document.getElementById("remarks");
+  remarksBox.innerHTML = getRemarks().map(r => `<p>${r}</p>`).join("");
+  remarksBox.dataset.class = classKey(weightedAverage(allCourses())); // side line matches the class colour
 }
 
 // remarks change depending on the student's CWA
@@ -235,15 +249,15 @@ function getRemarks() {
   const remarks = [];
 
   if (cwa >= 70) {
-    remarks.push(`<b>Excellent!</b> Your CWA of ${fmt(cwa)} is First Class. Keep up the consistency.`);
+    remarks.push(`<b>Excellent!</b> Your CWA of ${fmt(cwa)} is <span class="class-name">First Class</span>. Keep up the consistency.`);
   } else if (cwa >= 60) {
-    remarks.push(`<b>Very good.</b> Your CWA of ${fmt(cwa)} is Second Class Upper. You are ${(70 - cwa).toFixed(2)} marks from First Class.`);
+    remarks.push(`<b>Very good.</b> Your CWA of ${fmt(cwa)} is <span class="class-name">Second Class Upper</span>. You are ${(70 - cwa).toFixed(2)} marks from First Class.`);
   } else if (cwa >= 50) {
-    remarks.push(`<b>Good, but you can do more.</b> Your CWA of ${fmt(cwa)} is Second Class Lower. Aim for 60 to move up to Second Upper.`);
+    remarks.push(`<b>Good, but you can do more.</b> Your CWA of ${fmt(cwa)} is <span class="class-name">Second Class Lower</span>. Aim for 60 to move up to Second Upper.`);
   } else if (cwa >= 40) {
-    remarks.push(`<b>You are passing, but it's time to push.</b> Your CWA of ${fmt(cwa)} is a Pass. Focus on your high-credit courses first.`);
+    remarks.push(`<b>You are passing, but it's time to push.</b> Your CWA of ${fmt(cwa)} is <span class="class-name">a Pass</span>. Focus on your high-credit courses first.`);
   } else {
-    remarks.push(`<b>Your CWA of ${fmt(cwa)} is below a pass.</b> Talk to your academic advisor soon and make a study plan for next semester.`);
+    remarks.push(`<b>Your CWA of ${fmt(cwa)} is <span class="class-name">below a pass</span>.</b> Talk to your academic advisor soon and make a study plan for next semester.`);
   }
 
   // best and worst course
