@@ -123,6 +123,9 @@ h1, h2, h3, .big {
   width: 1px;
   height: 1px;
   overflow: hidden;
+  margin: -1px;
+  padding: 0;
+  border: 0;
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
@@ -261,6 +264,8 @@ button, .file-btn {
   cursor: pointer;
 }
 button:hover { filter: brightness(1.08); }
+/* gold ring so keyboard users can see where they are */
+button:focus-visible, .file-btn:focus-visible, a:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 .secondary { background: var(--soft); color: var(--text); }
 .secondary:hover, .icon-btn:hover { filter: none; }
 .secondary:hover { background: var(--soft-hover); }
@@ -391,7 +396,9 @@ footer { text-align: center; color: var(--muted); padding: 1.5rem; font-size: .8
   .semester-head { flex-direction: column; align-items: flex-start; }
 
   .course-form { grid-template-columns: 1fr 1fr; }
-  .course-form input:first-child,
+  /* course name, score and Add button take the full width (the hidden labels come first, so :first-child didn't work) */
+  .course-form input[name="name"],
+  .course-form input[name="score"],
   .course-form button { grid-column: 1 / -1; }
 
   .grid { grid-template-columns: 1fr; }
