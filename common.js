@@ -28,7 +28,17 @@ menuBtn.addEventListener("click", () => {
   menuBtn.textContent = open ? "✕ Close" : "☰ Menu";
 });
 
-// hide the logo if knust-logo.png has not been uploaded yet
+// pressing Escape closes the phone menu
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && navLinks.classList.contains("open")) {
+    navLinks.classList.remove("open");
+    menuBtn.setAttribute("aria-expanded", false);
+    menuBtn.textContent = "☰ Menu";
+    menuBtn.focus();
+  }
+});
+
+// hide the logo if KNUST-logo.jpg is missing
 const logo = document.getElementById("headerLogo");
 if (logo) {
   const hideLogo = () => { logo.hidden = true; };
