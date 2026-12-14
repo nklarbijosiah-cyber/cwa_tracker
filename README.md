@@ -62,5 +62,7 @@ GPA = (sum of grade points × credit hours) ÷ (total credit hours)
 | `script.js` | Dashboard code: sign-in, calculations, saving, chart, planner, remarks and tips |
 | `KNUST-logo.jpg` | KNUST logo used as the header watermark and browser tab icon |
 
+## How I built this
+I built this project for my capstone using HTML, CSS and JavaScript. I used an AI assistant (Claude) to help me plan features, write and debug parts of the code, and explain how things work. I tested everything myself and I understand how each part of the site works.
 ## Author
 Built by [nklarbijosiah-cyber](https://github.com/nklarbijosiah-cyber) as a web development project.
