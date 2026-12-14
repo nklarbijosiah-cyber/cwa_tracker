@@ -406,7 +406,9 @@ document.addEventListener("themechange", drawChart);
 document.getElementById("semesterForm").addEventListener("submit", e => {
   e.preventDefault();
   const input = document.getElementById("semesterName");
-  semesters.push({ name: input.value.trim(), courses: [] });
+  const name = input.value.trim();
+  if (!name) return; // don't add a semester with only spaces as its name
+  semesters.push({ name, courses: [] });
   input.value = "";
   render();
 });
@@ -455,11 +457,25 @@ document.getElementById("importFile").addEventListener("change", e => {
   file.text().then(text => {
     try {
       const data = JSON.parse(text);
-      if (!Array.isArray(data)) throw new Error();
+      // every semester needs a name and a list of courses with numbers for credits and score
+      const ok = Array.isArray(data) && data.every(s =>
+        typeof s.name === "string" && Array.isArray(s.courses) &&
+        s.courses.every(c => typeof c.name === "string" && typeof c.credits === "number" && typeof c.score === "number"));
+      if (!ok) throw new Error();
+      data.forEach(s => s.courses.forEach(c => { c.code = c.code || ""; })); // older files had no code
       semesters = data;
       render();
     } catch { alert("That file is not valid CWA Tracker data."); }
+    e.target.value = ""; // so the same file can be picked again
   });
+});
+
+// the Import button is really a label, so let Enter and Space open the file picker too
+document.querySelector('label[for="importFile"]').addEventListener("keydown", e => {
+  if (e.key === "Enter" || e.key === " ") {
+    e.preventDefault();
+    document.getElementById("importFile").click();
+  }
 });
 
 document.getElementById("clearBtn").addEventListener("click", () => {
