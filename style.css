@@ -359,6 +359,11 @@ select:focus, textarea:focus { outline: none; border-color: var(--primary); }
 
 footer { text-align: center; color: var(--muted); padding: 1.5rem; font-size: .85rem; border-top: 1px solid var(--border); }
 
+/* GitHub links in the footer, KNUST green with a gold underline */
+.footer-links { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: .6rem; margin-top: .5rem; }
+.footer-links a { color: var(--primary); font-weight: 700; text-decoration: none; border-bottom: 2px solid var(--gold); padding: .2rem .1rem; }
+.footer-links a:hover, .footer-links a:focus { color: var(--red); border-bottom-color: var(--red); }
+
 /* nav turns into a Menu button on small screens */
 @media (max-width: 760px) {
   .menu-toggle { display: block; min-height: 40px; }
