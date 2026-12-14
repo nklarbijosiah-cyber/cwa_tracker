@@ -126,7 +126,7 @@ function renderSemesters() {
       <tr>
         <td>${escapeHtml(c.code)}</td><td>${escapeHtml(c.name)}</td><td>${c.credits}</td>
         <td>${c.score}</td><td>${letterGrade(c.score)}</td><td>${gradePoint(c.score).toFixed(1)}</td>
-        <td><button class="icon-btn" title="Remove course" data-action="delCourse" data-s="${i}" data-c="${j}">✕</button></td>
+        <td><button class="icon-btn" title="Remove course" aria-label="Remove ${escapeHtml(c.name)}" data-action="delCourse" data-s="${i}" data-c="${j}">✕</button></td>
       </tr>`).join("");
     return `
       <div class="semester">
@@ -137,7 +137,7 @@ function renderSemesters() {
             <span class="badge">Cumulative: ${fmt(cumCwa)}</span>
             <span class="badge">Semester GPA: ${fmt(gpa(sem.courses))}</span>
             <span class="badge">Cumulative GPA: ${fmt(gpa(allCourses(i + 1)))}</span>
-            <button class="icon-btn" title="Delete semester" data-action="delSem" data-s="${i}">🗑</button>
+            <button class="icon-btn" title="Delete semester" aria-label="Delete ${escapeHtml(sem.name)}" data-action="delSem" data-s="${i}">🗑</button>
           </div>
         </div>
         ${sem.courses.length ? `<div class="table-wrap"><table>
