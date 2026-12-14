@@ -94,7 +94,8 @@
     <section class="panel">
       <h2>Progress over time</h2>
       <p class="hint">Bars show each semester's CWA. The line shows your cumulative CWA.</p>
-      <canvas id="chart" width="800" height="320"></canvas>
+      <!-- screen readers can't see a canvas, so it gets a label -->
+      <canvas id="chart" width="800" height="320" role="img" aria-label="Bar chart of your CWA for each semester, with a line for your cumulative CWA"></canvas>
     </section>
 
     <!-- Planner -->
@@ -109,7 +110,7 @@
         </label>
         <button type="submit">Calculate</button>
       </form>
-      <div id="plannerResult" class="result"></div>
+      <div id="plannerResult" class="result" aria-live="polite"></div>
     </section>
 
     <!-- personal tips -->
@@ -125,7 +126,7 @@
       <p class="hint">Save a backup of your results, load one, or start again.</p>
       <div class="row">
         <button id="exportBtn" class="secondary" type="button">Export data</button>
-        <label class="secondary file-btn" for="importFile">Import data</label>
+        <label class="secondary file-btn" for="importFile" tabindex="0" role="button">Import data</label>
         <input id="importFile" type="file" accept=".json" hidden>
         <button id="clearBtn" class="danger" type="button">Clear all</button>
       </div>
